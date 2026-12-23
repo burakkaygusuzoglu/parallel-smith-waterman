@@ -1,0 +1,4 @@
+# keep Linux line endings on Windows, otherwise the shell scripts do not run in WSL
+* text=auto eol=lf
+*.png binary
+*.pdf binary
