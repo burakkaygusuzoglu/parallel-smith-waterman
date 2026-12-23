@@ -1,0 +1,5 @@
+version=naive run=1 best=50 i=710 j=8354 checksum=2921009638 time=1.578316
+version=naive run=2 best=50 i=710 j=8354 checksum=2921009638 time=2.118713
+version=naive run=3 best=50 i=710 j=8354 checksum=2921009638 time=2.181477
+version=naive run=4 best=50 i=710 j=8354 checksum=2921009638 time=1.489146
+version=naive run=5 best=50 i=710 j=8354 checksum=2921009638 time=1.897572

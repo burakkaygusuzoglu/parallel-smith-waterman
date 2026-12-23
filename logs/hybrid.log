@@ -1,0 +1,25 @@
+config=16x1(pure_MPI) P=16 threads=1 run=1 best=50 i=710 j=8354 checksum=2921009638 time=0.500649
+config=16x1(pure_MPI) P=16 threads=1 run=2 best=50 i=710 j=8354 checksum=2921009638 time=0.510838
+config=16x1(pure_MPI) P=16 threads=1 run=3 best=50 i=710 j=8354 checksum=2921009638 time=0.497925
+config=16x1(pure_MPI) P=16 threads=1 run=4 best=50 i=710 j=8354 checksum=2921009638 time=0.511579
+config=16x1(pure_MPI) P=16 threads=1 run=5 best=50 i=710 j=8354 checksum=2921009638 time=0.498696
+config=8x2 P=8 threads=2 Bh=8192 T=512 run=1 best=50 i=710 j=8354 checksum=2921009638 time=0.898739
+config=8x2 P=8 threads=2 Bh=8192 T=512 run=2 best=50 i=710 j=8354 checksum=2921009638 time=0.885865
+config=8x2 P=8 threads=2 Bh=8192 T=512 run=3 best=50 i=710 j=8354 checksum=2921009638 time=0.893081
+config=8x2 P=8 threads=2 Bh=8192 T=512 run=4 best=50 i=710 j=8354 checksum=2921009638 time=0.884828
+config=8x2 P=8 threads=2 Bh=8192 T=512 run=5 best=50 i=710 j=8354 checksum=2921009638 time=0.885559
+config=4x4 P=4 threads=4 Bh=8192 T=512 run=1 best=50 i=710 j=8354 checksum=2921009638 time=0.809340
+config=4x4 P=4 threads=4 Bh=8192 T=512 run=2 best=50 i=710 j=8354 checksum=2921009638 time=0.816267
+config=4x4 P=4 threads=4 Bh=8192 T=512 run=3 best=50 i=710 j=8354 checksum=2921009638 time=0.824436
+config=4x4 P=4 threads=4 Bh=8192 T=512 run=4 best=50 i=710 j=8354 checksum=2921009638 time=0.824356
+config=4x4 P=4 threads=4 Bh=8192 T=512 run=5 best=50 i=710 j=8354 checksum=2921009638 time=0.819484
+config=2x8 P=2 threads=8 Bh=8192 T=512 run=1 best=50 i=710 j=8354 checksum=2921009638 time=0.903133
+config=2x8 P=2 threads=8 Bh=8192 T=512 run=2 best=50 i=710 j=8354 checksum=2921009638 time=0.939143
+config=2x8 P=2 threads=8 Bh=8192 T=512 run=3 best=50 i=710 j=8354 checksum=2921009638 time=0.904072
+config=2x8 P=2 threads=8 Bh=8192 T=512 run=4 best=50 i=710 j=8354 checksum=2921009638 time=0.933082
+config=2x8 P=2 threads=8 Bh=8192 T=512 run=5 best=50 i=710 j=8354 checksum=2921009638 time=0.906367
+config=1x16 P=1 threads=16 Bh=8192 T=512 run=1 best=50 i=710 j=8354 checksum=2921009638 time=1.078786
+config=1x16 P=1 threads=16 Bh=8192 T=512 run=2 best=50 i=710 j=8354 checksum=2921009638 time=1.071912
+config=1x16 P=1 threads=16 Bh=8192 T=512 run=3 best=50 i=710 j=8354 checksum=2921009638 time=1.128268
+config=1x16 P=1 threads=16 Bh=8192 T=512 run=4 best=50 i=710 j=8354 checksum=2921009638 time=1.071040
+config=1x16 P=1 threads=16 Bh=8192 T=512 run=5 best=50 i=710 j=8354 checksum=2921009638 time=1.072657

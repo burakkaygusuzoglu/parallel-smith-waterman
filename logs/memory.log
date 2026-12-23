@@ -1,0 +1,19 @@
+seq 	Maximum resident set size (kbytes): 3200
+omp_diag 	Maximum resident set size (kbytes): 3520
+omp_tiled 	Maximum resident set size (kbytes): 2400
+mpi P=16 per rank: 20160 kbytes
+mpi P=16 per rank: 20516 kbytes
+mpi P=16 per rank: 20640 kbytes
+mpi P=16 per rank: 20516 kbytes
+mpi P=16 per rank: 20520 kbytes
+mpi P=16 per rank: 20640 kbytes
+mpi P=16 per rank: 20516 kbytes
+mpi P=16 per rank: 20836 kbytes
+mpi P=16 per rank: 20676 kbytes
+mpi P=16 per rank: 20676 kbytes
+mpi P=16 per rank: 20640 kbytes
+mpi P=16 per rank: 20608 kbytes
+mpi P=16 per rank: 20960 kbytes
+mpi P=16 per rank: 20960 kbytes
+mpi P=16 per rank: 20960 kbytes
+mpi P=16 per rank: 20800 kbytes
