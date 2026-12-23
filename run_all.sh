@@ -36,7 +36,7 @@ start() { echo; echo "===== $1"; }
 hw() {
     start "hardware"
     { date; uname -a; lscpu; echo "physical_cores=$PHYS logical_cores=$CORES"; free -h
-      gcc --version | head -1; mpirun --version | head -1; grep '^CFLAGS\|^NVFLAGS' Makefile
+      gcc --version | head -1; ompi_info --version | head -1; grep '^CFLAGS\|^NVFLAGS' Makefile
       command -v nvcc && nvcc --version | tail -2
       command -v nvidia-smi && nvidia-smi && nvidia-smi --query-gpu=name,driver_version,memory.total,clocks.max.sm,clocks.max.mem --format=csv
     } > logs/hardware.log 2>&1

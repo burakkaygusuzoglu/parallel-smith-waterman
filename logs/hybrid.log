@@ -1,25 +1,45 @@
-config=16x1(pure_MPI) P=16 threads=1 run=1 best=50 i=710 j=8354 checksum=2921009638 time=0.500649
-config=16x1(pure_MPI) P=16 threads=1 run=2 best=50 i=710 j=8354 checksum=2921009638 time=0.510838
-config=16x1(pure_MPI) P=16 threads=1 run=3 best=50 i=710 j=8354 checksum=2921009638 time=0.497925
-config=16x1(pure_MPI) P=16 threads=1 run=4 best=50 i=710 j=8354 checksum=2921009638 time=0.511579
-config=16x1(pure_MPI) P=16 threads=1 run=5 best=50 i=710 j=8354 checksum=2921009638 time=0.498696
-config=8x2 P=8 threads=2 Bh=8192 T=512 run=1 best=50 i=710 j=8354 checksum=2921009638 time=0.898739
-config=8x2 P=8 threads=2 Bh=8192 T=512 run=2 best=50 i=710 j=8354 checksum=2921009638 time=0.885865
-config=8x2 P=8 threads=2 Bh=8192 T=512 run=3 best=50 i=710 j=8354 checksum=2921009638 time=0.893081
-config=8x2 P=8 threads=2 Bh=8192 T=512 run=4 best=50 i=710 j=8354 checksum=2921009638 time=0.884828
-config=8x2 P=8 threads=2 Bh=8192 T=512 run=5 best=50 i=710 j=8354 checksum=2921009638 time=0.885559
-config=4x4 P=4 threads=4 Bh=8192 T=512 run=1 best=50 i=710 j=8354 checksum=2921009638 time=0.809340
-config=4x4 P=4 threads=4 Bh=8192 T=512 run=2 best=50 i=710 j=8354 checksum=2921009638 time=0.816267
-config=4x4 P=4 threads=4 Bh=8192 T=512 run=3 best=50 i=710 j=8354 checksum=2921009638 time=0.824436
-config=4x4 P=4 threads=4 Bh=8192 T=512 run=4 best=50 i=710 j=8354 checksum=2921009638 time=0.824356
-config=4x4 P=4 threads=4 Bh=8192 T=512 run=5 best=50 i=710 j=8354 checksum=2921009638 time=0.819484
-config=2x8 P=2 threads=8 Bh=8192 T=512 run=1 best=50 i=710 j=8354 checksum=2921009638 time=0.903133
-config=2x8 P=2 threads=8 Bh=8192 T=512 run=2 best=50 i=710 j=8354 checksum=2921009638 time=0.939143
-config=2x8 P=2 threads=8 Bh=8192 T=512 run=3 best=50 i=710 j=8354 checksum=2921009638 time=0.904072
-config=2x8 P=2 threads=8 Bh=8192 T=512 run=4 best=50 i=710 j=8354 checksum=2921009638 time=0.933082
-config=2x8 P=2 threads=8 Bh=8192 T=512 run=5 best=50 i=710 j=8354 checksum=2921009638 time=0.906367
-config=1x16 P=1 threads=16 Bh=8192 T=512 run=1 best=50 i=710 j=8354 checksum=2921009638 time=1.078786
-config=1x16 P=1 threads=16 Bh=8192 T=512 run=2 best=50 i=710 j=8354 checksum=2921009638 time=1.071912
-config=1x16 P=1 threads=16 Bh=8192 T=512 run=3 best=50 i=710 j=8354 checksum=2921009638 time=1.128268
-config=1x16 P=1 threads=16 Bh=8192 T=512 run=4 best=50 i=710 j=8354 checksum=2921009638 time=1.071040
-config=1x16 P=1 threads=16 Bh=8192 T=512 run=5 best=50 i=710 j=8354 checksum=2921009638 time=1.072657
+config=16x1 mode=pure_MPI run=1 best=50 i=710 j=8354 checksum=2921009638 time=0.534320
+config=16x1 mode=pure_MPI run=2 best=50 i=710 j=8354 checksum=2921009638 time=0.557589
+config=16x1 mode=pure_MPI run=3 best=50 i=710 j=8354 checksum=2921009638 time=0.494621
+config=16x1 mode=pure_MPI run=4 best=50 i=710 j=8354 checksum=2921009638 time=0.503916
+config=16x1 mode=pure_MPI run=5 best=50 i=710 j=8354 checksum=2921009638 time=0.522845
+config=8x2 mode=barriers Bh=8192 T=512 run=1 best=50 i=710 j=8354 checksum=2921009638 time=0.898483
+config=8x2 mode=barriers Bh=8192 T=512 run=2 best=50 i=710 j=8354 checksum=2921009638 time=0.909828
+config=8x2 mode=barriers Bh=8192 T=512 run=3 best=50 i=710 j=8354 checksum=2921009638 time=0.938182
+config=8x2 mode=barriers Bh=8192 T=512 run=4 best=50 i=710 j=8354 checksum=2921009638 time=0.895731
+config=8x2 mode=barriers Bh=8192 T=512 run=5 best=50 i=710 j=8354 checksum=2921009638 time=0.883249
+config=8x2 mode=tasks Bh=8192 T=512 run=1 best=50 i=710 j=8354 checksum=2921009638 time=0.684016
+config=8x2 mode=tasks Bh=8192 T=512 run=2 best=50 i=710 j=8354 checksum=2921009638 time=0.700241
+config=8x2 mode=tasks Bh=8192 T=512 run=3 best=50 i=710 j=8354 checksum=2921009638 time=0.720090
+config=8x2 mode=tasks Bh=8192 T=512 run=4 best=50 i=710 j=8354 checksum=2921009638 time=0.697539
+config=8x2 mode=tasks Bh=8192 T=512 run=5 best=50 i=710 j=8354 checksum=2921009638 time=0.704877
+config=4x4 mode=barriers Bh=8192 T=512 run=1 best=50 i=710 j=8354 checksum=2921009638 time=0.837508
+config=4x4 mode=barriers Bh=8192 T=512 run=2 best=50 i=710 j=8354 checksum=2921009638 time=0.804659
+config=4x4 mode=barriers Bh=8192 T=512 run=3 best=50 i=710 j=8354 checksum=2921009638 time=0.809280
+config=4x4 mode=barriers Bh=8192 T=512 run=4 best=50 i=710 j=8354 checksum=2921009638 time=0.802176
+config=4x4 mode=barriers Bh=8192 T=512 run=5 best=50 i=710 j=8354 checksum=2921009638 time=0.805113
+config=4x4 mode=tasks Bh=8192 T=512 run=1 best=50 i=710 j=8354 checksum=2921009638 time=0.619765
+config=4x4 mode=tasks Bh=8192 T=512 run=2 best=50 i=710 j=8354 checksum=2921009638 time=0.631916
+config=4x4 mode=tasks Bh=8192 T=512 run=3 best=50 i=710 j=8354 checksum=2921009638 time=0.640020
+config=4x4 mode=tasks Bh=8192 T=512 run=4 best=50 i=710 j=8354 checksum=2921009638 time=0.668875
+config=4x4 mode=tasks Bh=8192 T=512 run=5 best=50 i=710 j=8354 checksum=2921009638 time=0.618414
+config=2x8 mode=barriers Bh=8192 T=512 run=1 best=50 i=710 j=8354 checksum=2921009638 time=0.877106
+config=2x8 mode=barriers Bh=8192 T=512 run=2 best=50 i=710 j=8354 checksum=2921009638 time=0.946655
+config=2x8 mode=barriers Bh=8192 T=512 run=3 best=50 i=710 j=8354 checksum=2921009638 time=0.935010
+config=2x8 mode=barriers Bh=8192 T=512 run=4 best=50 i=710 j=8354 checksum=2921009638 time=0.908095
+config=2x8 mode=barriers Bh=8192 T=512 run=5 best=50 i=710 j=8354 checksum=2921009638 time=0.896908
+config=2x8 mode=tasks Bh=8192 T=512 run=1 best=50 i=710 j=8354 checksum=2921009638 time=0.610229
+config=2x8 mode=tasks Bh=8192 T=512 run=2 best=50 i=710 j=8354 checksum=2921009638 time=0.584260
+config=2x8 mode=tasks Bh=8192 T=512 run=3 best=50 i=710 j=8354 checksum=2921009638 time=0.590664
+config=2x8 mode=tasks Bh=8192 T=512 run=4 best=50 i=710 j=8354 checksum=2921009638 time=0.584624
+config=2x8 mode=tasks Bh=8192 T=512 run=5 best=50 i=710 j=8354 checksum=2921009638 time=0.582556
+config=1x16 mode=barriers Bh=8192 T=512 run=1 best=50 i=710 j=8354 checksum=2921009638 time=0.988154
+config=1x16 mode=barriers Bh=8192 T=512 run=2 best=50 i=710 j=8354 checksum=2921009638 time=0.995532
+config=1x16 mode=barriers Bh=8192 T=512 run=3 best=50 i=710 j=8354 checksum=2921009638 time=1.024272
+config=1x16 mode=barriers Bh=8192 T=512 run=4 best=50 i=710 j=8354 checksum=2921009638 time=1.012501
+config=1x16 mode=barriers Bh=8192 T=512 run=5 best=50 i=710 j=8354 checksum=2921009638 time=1.026820
+config=1x16 mode=tasks Bh=8192 T=512 run=1 best=50 i=710 j=8354 checksum=2921009638 time=0.694926
+config=1x16 mode=tasks Bh=8192 T=512 run=2 best=50 i=710 j=8354 checksum=2921009638 time=0.708684
+config=1x16 mode=tasks Bh=8192 T=512 run=3 best=50 i=710 j=8354 checksum=2921009638 time=0.720819
+config=1x16 mode=tasks Bh=8192 T=512 run=4 best=50 i=710 j=8354 checksum=2921009638 time=0.743003
+config=1x16 mode=tasks Bh=8192 T=512 run=5 best=50 i=710 j=8354 checksum=2921009638 time=0.719331
