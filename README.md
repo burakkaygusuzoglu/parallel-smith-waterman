@@ -47,4 +47,4 @@ for random sizes and IDs, with a program that stores the whole table (`tests/ful
 On a machine without a GPU, `tests/build_emu.sh` and `EMU=1 tests/run_tests.sh` check the
 logic of the kernels with a small CPU emulator.
 
-`docs/AI_USAGE.md` is the AI-usage statement.
+`docs/AI_USAGE.md` is the AI-usage statement, `docs/report.md` the draft of the report.
