@@ -4,7 +4,7 @@
 CC     = gcc
 MPICC  = mpicc
 NVCC   = nvcc
-CFLAGS = -O3 -march=native -std=gnu11 -Wall -Wextra -Wno-unused-parameter -Wno-unknown-pragmas
+CFLAGS = -O3 -march=native -fopenmp-simd -std=gnu11 -Wall -Wextra -Wno-unused-parameter -Wno-unknown-pragmas
 NVFLAGS = -O3
 
 # only programs whose source file exists are built

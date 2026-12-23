@@ -66,9 +66,10 @@ MAYBE_UNUSED static int int_arg(int argc, char **argv, int k, int def) {
 HD static inline int cell(int diag, int up, int left, char a, char b,
                           int match, int mismatch, int gap) {
     int h = diag + (a == b ? match : mismatch);
+    if (h < 0) h = 0;
     if (up   + gap > h) h = up   + gap;
     if (left + gap > h) h = left + gap;
-    return h > 0 ? h : 0;
+    return h;
 }
 
 /* ---------- Result and tie-break (Section 2.3) ---------- */
