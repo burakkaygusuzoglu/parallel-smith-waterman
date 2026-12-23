@@ -89,4 +89,42 @@ MAYBE_UNUSED static void tile_wavefront(const Params *p, const char *A, const ch
         }   /* implicit barrier between tile diagonals */
     }
 }
+#ifdef _OPENMP
+#include <omp.h>
+typedef struct { Result r; char pad[64]; } ThreadResult;   /* padding: no false sharing */
+
+/* The same wavefront without barriers: every tile is an OpenMP task that waits only for
+ * the tile above and the tile on the left. A fast core does not have to wait for the
+ * slowest tile of the diagonal. Must be called by one thread of a parallel region;
+ * results[] has one entry per thread. */
+MAYBE_UNUSED static void tile_tasks(const Params *p, const char *A, const char *B,
+                                    int i0, int i1, int j0, int j1, int T,
+                                    int *row, int *col, int corner, int ioff,
+                                    int *corner_of, ThreadResult *results) {
+    int rows = (i1 - i0 + T) / T;
+    int cols = (j1 - j0 + T) / T;
+    char *done = xmalloc((size_t)(rows + 1) * (cols + 1));   /* only used as addresses */
+    #define DONE(ti, tj) done[(size_t)((ti) + 1) * (cols + 1) + (tj) + 1]
+
+    for (int ti = 0; ti < rows; ti++)
+        corner_of[ti] = ti == 0 ? corner : col[i0 + ti * T - 1];
+
+    for (int ti = 0; ti < rows; ti++)
+        for (int tj = 0; tj < cols; tj++) {
+            #pragma omp task firstprivate(ti, tj) \
+                    depend(in: DONE(ti-1, tj), DONE(ti, tj-1)) depend(out: DONE(ti, tj))
+            {
+                int a0 = i0 + ti * T, a1 = i1 - a0 < T ? i1 : a0 + T - 1;
+                int b0 = j0 + tj * T, b1 = j1 - b0 < T ? j1 : b0 + T - 1;
+                int my_corner = corner_of[ti];
+                corner_of[ti] = row[b1];
+                compute_tile(p, A, B, a0, a1, b0, b1, row, col, my_corner, ioff,
+                             &results[omp_get_thread_num()].r);
+            }
+        }
+    #pragma omp taskwait
+    #undef DONE
+    free(done);
+}
+#endif
 #endif

@@ -1,5 +1,0 @@
-==PROF== Connected to process 28345 (/mnt/c/Users/asus/Desktop/advprogrammıng/ce403/bin/sw_cuda_tiled)
-==ERROR== ERR_NVGPUCTRPERM - The user does not have permission to access NVIDIA GPU Performance Counters on the target device 0. For instructions on enabling permissions and to get more information see https://developer.nvidia.com/ERR_NVGPUCTRPERM
-gpu_bytes=1002550
-best=50 i=710 j=8354 checksum=2921009638 time=0.182125
-==PROF== Disconnected from process 28345

@@ -1,6 +1,7 @@
 /* Part D2 - MPI + OpenMP hybrid: the pipeline of sw_mpi.c, but every block is
- * computed by the threads of the rank with the tile wavefront of Part A
- * usage: OMP_NUM_THREADS=t mpirun -np P ./sw_hybrid N M ID [Bh] [T]
+ * computed by the threads of the rank: tiles are tasks (tile_tasks), or with a 6th
+ * argument the wavefront with barriers of Part A (tile_wavefront)
+ * usage: OMP_NUM_THREADS=t mpirun -np P ./sw_hybrid N M ID [Bh] [T] [barriers]
  *
  * Rank r owns a strip of columns. For every block of Bh rows it receives the last
  * column of rank r-1, computes its block, and sends its own last column to r+1.
@@ -20,7 +21,8 @@ int main(int argc, char **argv) {
     Params p = parse_args(argc, argv);
     int N = p.N;
     int Bh = int_arg(argc, argv, 4, 4096);
-    int T  = int_arg(argc, argv, 5, 256);
+    int T  = int_arg(argc, argv, 5, 512);
+    int barriers = argc > 6;                        /* first version, kept for comparison */
     if (Bh > N) Bh = N;
 
     int first, last;
@@ -34,7 +36,9 @@ int main(int argc, char **argv) {
     int *row = xmalloc((W + 1) * sizeof(int));
     int *msg = xmalloc((Bh + 1) * sizeof(int));     /* msg[0] = corner, msg[1..] = column */
     int *corner_of = xmalloc((Bh / T + 1) * sizeof(int));
-    Result mine = empty_result();
+    int threads = omp_get_max_threads();
+    ThreadResult *results = xmalloc(threads * sizeof(ThreadResult));
+    for (int t = 0; t < threads; t++) results[t].r = empty_result();
 
     MPI_Barrier(MPI_COMM_WORLD);
     double t0 = MPI_Wtime();
@@ -48,21 +52,23 @@ int main(int argc, char **argv) {
 
         int corner = msg[0];
         if (W > 0) msg[0] = row[W];                 /* corner for rank r+1, before row[] changes */
-        if (W > 0) {
+        /* inside the block rows are 1..h, so msg[i] is col[i] and A is shifted */
+        if (W > 0 && barriers) {
             #pragma omp parallel
-            {
-                Result r = empty_result();          /* private to each thread */
-                /* inside the block rows are 1..h, so msg[i] is col[i] and A is shifted */
-                tile_wavefront(&p, A + i0 - 1, B, 1, h, 1, W, T, row, msg, corner,
-                               i0 - 1, corner_of, &r);
-                #pragma omp critical
-                merge(&mine, &r);
-            }
+            tile_wavefront(&p, A + i0 - 1, B, 1, h, 1, W, T, row, msg, corner,
+                           i0 - 1, corner_of, &results[omp_get_thread_num()].r);
+        } else if (W > 0) {
+            #pragma omp parallel
+            #pragma omp single
+            tile_tasks(&p, A + i0 - 1, B, 1, h, 1, W, T, row, msg, corner,
+                       i0 - 1, corner_of, results);
         }
 
         if (rank < P - 1)
             MPI_Send(msg, h + 1, MPI_INT, rank + 1, 0, MPI_COMM_WORLD);
     }
+    Result mine = empty_result();
+    for (int t = 0; t < threads; t++) merge(&mine, &results[t].r);
     if (mine.best > 0) mine.j += first - 1;         /* local -> global column */
     Result total = reduce_result(mine);
     double t1 = MPI_Wtime();
@@ -71,7 +77,7 @@ int main(int argc, char **argv) {
     MPI_Reduce(&t, &tmax, 1, MPI_DOUBLE, MPI_MAX, 0, MPI_COMM_WORLD);
     if (rank == 0) print_result(total, tmax);
 
-    free(A); free(B); free(row); free(msg); free(corner_of);
+    free(A); free(B); free(row); free(msg); free(corner_of); free(results);
     MPI_Finalize();
     return 0;
 }

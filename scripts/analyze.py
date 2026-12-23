@@ -113,7 +113,7 @@ if nv and ct and co:
     bT, bo = min(ct, key=ct.get), min(co, key=co.get)
     fig, ax = plt.subplots(1, 3, figsize=(12, 3.8))
     bars = ax[0].bar(["naive", "tiled", "optimized"], [g(t_nv), g(ct[bT]), g(co[bo])])
-    ax[0].bar_label(bars, fmt="%.1f"); ax[0].set(ylabel="GCUPS", title="Best of each version")
+    ax[0].bar_label(bars, fmt="%.1f"); ax[0].margins(y=.12); ax[0].set(ylabel="GCUPS", title="Best of each version")
     ax[1].plot(list(ct), [g(t) for t in ct.values()], "s-"); ax[1].set_xscale("log", base=2)
     ax[1].set(xlabel="tile size T", ylabel="GCUPS", title="Tiled")
     for th in sorted({int(k.split("x")[0]) for k in co}):
@@ -123,13 +123,15 @@ if nv and ct and co:
     ax[2].set(xlabel="tile width W", ylabel="GCUPS", title="Optimized"); save("5_cuda")
     table += [("CUDA naive", t_nv), (f"CUDA tiled, T = {bT}", ct[bT]), (f"CUDA optimized, {bo}", co[bo])]
 
-hy = medians(read("hybrid"), "config", num=False)
+hy = read("hybrid")
 if hy:
-    say("| ranks x threads | time (s) | speedup |\n|---|---|---|")
-    for k, t in hy.items(): say(f"| {k} | {t:.3f} | {t_seq/t:.2f} |")
+    g = {(r["config"], r["mode"]): 0 for r in hy}
+    for c, m in g: g[c, m] = st.median(float(r["time"]) for r in hy if (r["config"], r["mode"]) == (c, m))
+    say("| ranks x threads | version | time (s) | speedup |\n|---|---|---|---|")
+    for (c, m), t in g.items(): say(f"| {c} | {m} | {t:.3f} | {t_seq/t:.2f} |")
     say()
-    hh = {k: t for k, t in hy.items() if "pure" not in k}
-    if hh: k = min(hh, key=hh.get); table.append((f"Hybrid MPI+OpenMP, {k}", hh[k]))
+    k = min((k for k in g if k[1] != "pure_MPI"), key=g.get)
+    table.append((f"Hybrid MPI+OpenMP, {k[0]}, {k[1]}", g[k]))
 
 say("## (6) All versions\n\n| Version | Time (s) | GCUPS | Speedup |\n|---|---|---|---|")
 for name, t in table: say(f"| {name} | {t:.3f} | {cells/t/1e9:.2f} | {t_seq/t:.1f} |")

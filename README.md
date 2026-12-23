@@ -26,7 +26,7 @@ with OpenMP, MPI, CUDA and MPI + OpenMP. Every program prints one line:
 | C.1 CUDA naive | `src/sw_cuda_naive.cu` | `bin/sw_cuda_naive N M ID` |
 | C.2 CUDA tiled | `src/sw_cuda_tiled.cu` | `bin/sw_cuda_tiled N M ID [T]` |
 | C.3 CUDA optimized | `src/sw_cuda_opt.cu` | `bin/sw_cuda_opt N M ID [threads] [W]` |
-| D2 MPI + OpenMP | `src/sw_hybrid.c` | `OMP_NUM_THREADS=4 mpirun -np 2 bin/sw_hybrid N M ID [Bh] [T]` |
+| D2 MPI + OpenMP | `src/sw_hybrid.c` | `OMP_NUM_THREADS=4 mpirun -np 2 bin/sw_hybrid N M ID [Bh] [T] [barriers]` |
 
 `ID` is the personal ID; the seed and the scoring parameters are computed from it.
 Shared code: `common.h` (generator, recurrence, tie-break), `tile.h` (one tile and the tile

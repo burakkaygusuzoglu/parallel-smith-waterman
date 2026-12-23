@@ -100,27 +100,35 @@ hybrid() {
     start "Part D2: MPI + OpenMP, $P2 cores in every configuration"
     rm -f logs/hybrid*.log
     [ -f logs/mpi_blocksize.log ] || mpi
+    local best=4096x512
     if [ $P2 -ge 4 ]; then
-        for B in 1024 4096 8192 16384; do for T in 128 256 512; do
+        for B in 2048 4096 8192 16384; do for T in 256 512 1024; do
             OMP_NUM_THREADS=$((P2/2)) run hybrid_tune "BhT=${B}x$T Bh=$B T=$T P=2 threads=$((P2/2))" \
                 $MPI 2 bin/sw_hybrid $N $N $ID $B $T
         done; done
-        local best; best=$(fastest hybrid_tune BhT)
-    else local best=4096x256; fi
+        best=$(fastest hybrid_tune BhT)
+    fi
     local B=${best%x*} T=${best#*x}
-    run hybrid "config=${P2}x1(pure_MPI) P=$P2 threads=1" $MPI $P2 bin/sw_mpi $N $N $ID $(fastest mpi_blocksize Bh)
+    run hybrid "config=${P2}x1 mode=pure_MPI" $MPI $P2 bin/sw_mpi $N $N $ID $(fastest mpi_blocksize Bh)
     for ((P = P2/2; P >= 1; P /= 2)); do
-        OMP_NUM_THREADS=$((P2/P)) run hybrid "config=${P}x$((P2/P)) P=$P threads=$((P2/P)) Bh=$B T=$T" \
+        OMP_NUM_THREADS=$((P2/P)) run hybrid "config=${P}x$((P2/P)) mode=barriers Bh=$B T=$T" \
+            $MPI $P bin/sw_hybrid $N $N $ID $B $T barriers
+        OMP_NUM_THREADS=$((P2/P)) run hybrid "config=${P}x$((P2/P)) mode=tasks Bh=$B T=$T" \
             $MPI $P bin/sw_hybrid $N $N $ID $B $T
     done
 }
-profile() {
-    start "Profiling"
+profile() {   # one kernel from the middle of each run, where the diagonals are longest
+    start "Profiling with Nsight Compute"
     command -v ncu >/dev/null || { echo "Nsight Compute (ncu) not found, skipped"; return; }
-    local t=$(fastest cuda_opt tile)
-    ncu --launch-skip 40 --launch-count 1 --set full bin/sw_cuda_opt $N $N $ID ${t%x*} ${t#*x} > logs/ncu_opt.log 2>&1
-    ncu --launch-skip 200 --launch-count 1 --set full bin/sw_cuda_tiled $N $N $ID $(fastest cuda_tiled T) > logs/ncu_tiled.log 2>&1
-    ncu --launch-skip 90000 --launch-count 1 --set full bin/sw_cuda_naive $N $N $ID > logs/ncu_naive.log 2>&1
+    local t=$(fastest cuda_opt tile) T=$(fastest cuda_tiled T)
+    ncu --kernel-name tile_diagonal --launch-skip $((N / ${t#*x} / 2 + N / ${t%x*} / 16)) --launch-count 1 --set full \
+        bin/sw_cuda_opt $N $N $ID ${t%x*} ${t#*x} > logs/ncu_opt.log 2>&1
+    ncu --kernel-name tile_diagonal --launch-skip $((N / T)) --launch-count 1 --set full \
+        bin/sw_cuda_tiled $N $N $ID $T > logs/ncu_tiled.log 2>&1
+    ncu --kernel-name diagonal --launch-skip $N --launch-count 1 --set full \
+        bin/sw_cuda_naive $N $N $ID > logs/ncu_naive.log 2>&1
+    if grep -q NVGPUCTRPERM logs/ncu_opt.log; then echo "PROFILE FAILED: no permission for GPU counters"
+    else grep -hE "Duration|SM Active|Memory Throughput|Max Bandwidth" logs/ncu_opt.log; echo "PROFILE OK"; fi
 }
 plots() { start "Plots"; python3 scripts/analyze.py; }
 

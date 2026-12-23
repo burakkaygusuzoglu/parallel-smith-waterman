@@ -24,7 +24,7 @@ all_versions() {   # expected N M ID
         check "$want" $MPI $((RANDOM%4+1)) bin/sw_mpi $N $M $ID $((RANDOM%200+10))
     fi
     if [ -x bin/sw_hybrid ]; then
-        check "$want" env OMP_NUM_THREADS=2 $MPI $((RANDOM%3+1)) bin/sw_hybrid $N $M $ID $((RANDOM%300+30)) $((RANDOM%60+15))
+        check "$want" env OMP_NUM_THREADS=2 $MPI $((RANDOM%3+1)) bin/sw_hybrid $N $M $ID $((RANDOM%300+30)) $((RANDOM%60+15)) $([ $((RANDOM%3)) = 0 ] && echo barriers)
     fi
     if [ -x $GPU/sw_cuda_opt ]; then
         check "$want" $GPU/sw_cuda_naive $N $M $ID
