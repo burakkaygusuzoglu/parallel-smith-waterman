@@ -33,8 +33,8 @@ neighbours, which are in a finished row and can use SIMD instructions; (2) the l
 which is serial; (3) the checksum and the maximum, SIMD again.
 
 **Anti-diagonal.** The threads share the cells of one diagonal with `omp for`. Three diagonal
-buffers are indexed by the row i. There is a barrier after the loop and one after the buffer swap:
-2(N + M - 1), about 400,000 barriers for N = M = 100,000.
+buffers are indexed by the row i. Each thread swaps its own pointers to them, so one barrier per
+diagonal is enough: N + M - 1, about 200,000 barriers for N = M = 100,000.
 
 **Tiled.** One thread computes a whole T x T tile, and the wavefront runs over tiles. Only the
 bottom edge `row[]`, the right edge `col[]` and one corner per tile row are stored. The number of
@@ -42,7 +42,7 @@ barriers is only about (N + M) / T, about 200 for T = 1024.
 
 Expected reasons for the difference:
 
-- *Synchronization:* about 2T times fewer barriers.
+- *Synchronization:* about T times fewer barriers.
 - *Cache:* a tile reuses T values of `row[]`, which stay in the L1 or L2 cache. A long diagonal walks
   through three buffers and both sequences.
 - *Load balance:* at the start and the end there are fewer tiles than threads. Larger tiles make

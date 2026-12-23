@@ -9,6 +9,9 @@ ID=${ID:-1007418}; N=${N:-100000}; RUNS=${RUNS:-5}
 CORES=$(nproc)
 PHYS=$(lscpu -p=CORE,SOCKET 2>/dev/null | grep -v '^#' | sort -u | wc -l)
 [ "$PHYS" -ge 1 ] || PHYS=$CORES
+# Waiting threads sleep after a short spin. Without this, the anti-diagonal version becomes very
+# slow when it uses all cores and the system needs one of them (about 200,000 barriers).
+export GOMP_SPINCOUNT=${GOMP_SPINCOUNT:-10000}
 MPI="mpirun --bind-to none --oversubscribe -np"
 mkdir -p logs plots
 
@@ -47,8 +50,10 @@ seq_base() {
     : > logs/memory.log
     mem() { local name=$1; shift; echo "$name $(/usr/bin/time -v "$@" 2>&1 | grep Maximum)" | tee -a logs/memory.log; }
     mem seq bin/sw_seq $N $N $ID
+    export OMP_NUM_THREADS=8
     mem omp_diag bin/sw_omp_diag $N $N $ID
     mem omp_tiled bin/sw_omp_tiled $N $N $ID
+    unset OMP_NUM_THREADS
     $MPI $P2 /usr/bin/time -f "mpi P=$P2 per rank: %M kbytes" bin/sw_mpi $N $N $ID 2>&1 | grep per | tee -a logs/memory.log
 }
 omp() {
