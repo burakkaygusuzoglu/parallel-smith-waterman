@@ -2,10 +2,10 @@
 # Reproduces every number of the report. Raw output goes to logs/, plots to plots/.
 #   ./run_all.sh            everything
 #   ./run_all.sh omp mpi    only some parts: hw test omp mpi cuda hybrid profile plots
-# Settings: ID (personal ID), N (table size, N = M), RUNS (repetitions, median is used)
+# Settings: ID (personal ID, default 1007418), N (table size, N = M), RUNS (repetitions, median is used)
 cd "$(dirname "$0")"
 [ -f env.sh ] && source env.sh
-ID=${ID:-0}; N=${N:-100000}; RUNS=${RUNS:-5}
+ID=${ID:-1007418}; N=${N:-100000}; RUNS=${RUNS:-5}
 CORES=$(nproc)
 PHYS=$(lscpu -p=CORE,SOCKET 2>/dev/null | grep -v '^#' | sort -u | wc -l)
 [ "$PHYS" -ge 1 ] || PHYS=$CORES

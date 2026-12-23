@@ -34,8 +34,9 @@ wavefront), `mpi_common.h` (column decomposition, reduction), `cuda_common.h` (G
 
 ## Reproducing the measurements
 
-    ID=<personal ID> ./run_all.sh              # everything
-    ID=<personal ID> ./run_all.sh omp plots    # only some parts
+    ./run_all.sh              # everything, for personal ID 1007418
+    ./run_all.sh omp plots    # only some parts
+    ID=0 ./run_all.sh         # another ID
 
 Raw output goes to `logs/`, plots and the summary table to `plots/`. Each configuration
 runs 5 times and the median is used.

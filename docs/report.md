@@ -18,7 +18,8 @@ the full table. The tests compare the best score, its position and the checksum.
 This is a total order, so partial results can be merged in any order and always give the first
 maximum in row-major order.
 
-Personal parameters: ID = [TODO], seed = [TODO], match / mismatch / gap = [TODO].
+Personal parameters: ID k = 1007418, seed = 1000k + 17 = 1007418017, k mod 8 = 2, so match = 2,
+mismatch = -2, gap = -4.
 
 ## 2. Hardware and method
 
